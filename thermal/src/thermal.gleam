@@ -26,7 +26,7 @@ pub fn print_default(data: BitArray) -> Result(Nil, String) {
     product_id: 0x0289,
     interface: 0,
     endoint: 0x01,
-    timeout_ms: 0,
+    timeout_ms: 5000,
     data:,
   )
 }
@@ -35,6 +35,16 @@ pub fn list_usb_report() -> Result(String, String) {
   list_devices_report_text()
 }
 
+/// Sends raw ESC/POS bytes directly to a USB printer in one shot.
+///
+/// Parameters:
+/// - `vendor_id` / `product_id`: USB VID/PID used to find the device.
+/// - `interface`: USB interface number to claim (often `0`).
+/// - `endpoint`: bulk OUT endpoint address (often `0x01`).
+/// - `timeout_ms`: bulk write timeout in milliseconds (`0` means no timeout).
+/// - `data`: raw ESC/POS command bytes to transmit.
+///
+/// Returns `Ok(Nil)` on success, or `Error(String)` with a formatted USB error.
 @external(erlang, "thermal_ffi", "print_escpos")
 pub fn print_escpos(
   vendor_id vendor_id: Int,
