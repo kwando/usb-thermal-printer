@@ -1,6 +1,4 @@
 import escpos
-import escpos/protocol
-import gleam/bit_array
 import gleam/io
 
 pub fn main() {
